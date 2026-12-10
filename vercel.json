@@ -4,6 +4,14 @@
     {
       "source": "/api/trending",
       "destination": "/api/trending"
+    },
+    {
+      "source": "/services",
+      "destination": "https://housing-info.vercel.app/services"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://housing-info.vercel.app/_next/:path*"
     }
   ],
   "redirects": [

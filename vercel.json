@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/landing/about"
+    },
+    {
       "source": "/api/trending",
       "destination": "/api/trending"
     },
@@ -15,6 +19,39 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?gracedreamspace\\.com"
+        }
+      ],
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/landing/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?gracedreamspace\\.com"
+        }
+      ],
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/((?!about$|services$|_next/|_vercel/|images/|favicon).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?gracedreamspace\\.com"
+        }
+      ],
+      "destination": "https://dream-space-landing.vercel.app/$1",
+      "permanent": false
+    },
     {
       "source": "/guide-k7q2vx",
       "destination": "/landing/modernclassicstyleguide-thankyou-k7q2vx",

@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f8f6f1; --ink:#3d322c; --muted:#756b63; --beige:#eee9df;
-    --olive:#6c6a4c; --line:#ded8cc; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',Arial,sans-serif;
+    --paper:#f8f6f1; --ink:#3d322c; --muted:#756b63; --beige:#e3eef8;
+    --blue:#76a7d6; --line:#d5dee6; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -26,7 +26,7 @@
   a{color:inherit}
   p{color:var(--muted);line-height:1.8;font-size:clamp(1rem,1.15vw,1.12rem);margin:0 0 1.15em}
   h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em;margin:0}
-  em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--olive)}
+  em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--blue)}
   .wrap{width:min(1240px,calc(100% - 80px));margin-inline:auto}
   .eyebrow{font-size:.74rem;letter-spacing:.22em;font-weight:600;text-transform:uppercase;color:var(--ink);margin:0}
 
@@ -53,10 +53,10 @@
   .about-intro img{width:100%;height:min(700px,62vw);object-fit:cover;object-position:center 45%;border-radius:220px 220px 24px 24px;display:block}
   .about-intro figcaption{font-family:var(--serif);font-style:italic;font-size:1.6rem;text-align:center;margin-top:16px;color:var(--ink)}
   .story .lead{font-family:var(--serif);font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.3;color:var(--ink);margin-bottom:1em}
-  .story .pull{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2vw,1.9rem);color:var(--olive);line-height:1.3}
+  .story .pull{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2vw,1.9rem);color:var(--blue);line-height:1.3}
   .actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:34px}
   .button{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:100px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;border:1px solid var(--ink);transition:background .2s}
-  .button:hover{background:var(--olive);border-color:var(--olive)}
+  .button:hover{background:#bcd8f0;border-color:#bcd8f0;color:var(--ink)}
   .text-link{text-decoration:none;font-weight:600;font-size:.95rem;border-bottom:1.5px solid;padding-bottom:4px}
 
   /* Ways to work together */
@@ -65,7 +65,7 @@
   .ways > p{max-width:640px}
   .ways-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
   .way{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column}
-  .way .index{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--olive);line-height:1}
+  .way .index{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--blue);line-height:1}
   .way h3{font-size:1.9rem;margin:26px 0 12px}
   .way p{font-size:.98rem}
   .way .text-link{margin-top:auto;align-self:flex-start}
@@ -94,12 +94,24 @@
     .footer-row{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+  /* Hand-drawn clouds, placed only in empty space so they never sit behind text */
+  .page-heading{background:url(/images/clouds/cloud-puffy.svg) right 3% top 64px/360px no-repeat,url(/images/clouds/cloud-small.svg) 57% 44px/140px no-repeat}
+  .about-intro{background:url(/images/clouds/cloud-long.svg) left 4% bottom 8px/290px no-repeat,url(/images/clouds/cloud-small.svg) right 2% bottom 16px/150px no-repeat}
+  .ways{background:url(/images/clouds/cloud-tall.svg) right 7% top 56px/270px no-repeat var(--beige)}
+  .site-footer{background:url(/images/clouds/cloud-puffy.svg) right 4% bottom 110px/310px no-repeat}
+
+  @media (max-width:860px){
+    .page-heading{background:url(/images/clouds/cloud-long.svg) right 0 top 6px/124px no-repeat}
+    .about-intro{background:url(/images/clouds/cloud-long.svg) right 10px bottom 8px/190px no-repeat}
+    .ways{background:var(--beige)}
+    .site-footer{background:url(/images/clouds/cloud-puffy.svg) right 10px bottom 290px/140px no-repeat}
+  }
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="https://gracedreamspace.com/" aria-label="Dream Space home"><span>Dream Space</span><small>BY HOUSING INFO</small></a>
+    <a class="logo" href="https://gracedreamspace.com/" aria-label="Dream Space Studio home"><span>Dream Space Studio</span></a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="/about" aria-current="page">About</a>
@@ -165,7 +177,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <a class="logo" href="https://gracedreamspace.com/"><span>Dream Space</span><small>BY HOUSING INFO</small></a>
+    <a class="logo" href="https://gracedreamspace.com/"><span>Dream Space Studio</span></a>
     <p>See your room in a style you love, with design guidance you can actually follow.</p>
     <div class="footer-row">
       <div>
